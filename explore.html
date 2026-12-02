@@ -16,7 +16,7 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Explore the Trail</h1>
-    <p>What you'll see along the Chessie, and other local groups that care for the outdoors.</p>
+    <p>What you'll see along the Chessie, from Lexington to Buena Vista.</p>
   </div>
 </section>
 
@@ -41,13 +41,6 @@
   </div>
 </section>
 
-<section class="band moss">
-  <div class="wrap">
-    <h2 id="partners">Partners &amp; similar organizations</h2>
-    <p class="lead">Love the Chessie? These local groups and places share the same spirit.</p>
-    <div class="grid" id="orgs"></div>
-  </div>
-</section>
 </main>
 
 <footer id="site-foot"></footer>
@@ -67,26 +60,11 @@
     {t:'Buena Vista end', w:'Trail access', d:"Caves exposed in the rock wall show how the Maury River has cut down over time.", tags:['Caves'], end:true}
   ];
 
-  // Partner organizations. Add, remove or edit entries here.
-  const ORGS = [
-    {n:'Rockbridge Conservation', m:'Lexington · since 1976', d:"Formerly the Rockbridge Area Conservation Council. They helped turn the old C&O rail bed into the Chessie Trail and publish the Field Guide to the Chessie Nature Trail.", u:'https://rockbridgeconservation.org/'},
-    {n:'Boxerwood Nature Center & Woodland Garden', m:'963 Ross Rd, Lexington', d:"A 15-acre woodland garden and nonprofit nature center offering environmental education for all ages, plus a nature play trail for kids.", u:'https://boxerwood.org/'},
-    {n:'Friends of Brushy Hills', m:'1010 Union Run Rd, Lexington', d:"Volunteers caring for Brushy Hills Preserve, a 560-acre city-owned watershed with about 14 miles of hiking and mountain biking trails.", u:'https://www.friendsofbrushyhills.org/'},
-    {n:'Rockbridge Bird Club', m:'Rockbridge County', d:"Local birders who lead free, public bird walks and field trips, including monthly walks at Boxerwood. Bring binoculars.", u:'https://www.rockbridgebirdclub.org/'},
-    {n:'Woods Creek Trail', m:'City of Lexington', d:"A gravel multi-use trail from Jordan's Point to Woods Creek Park, passing through the W&L and VMI campuses. It starts right where the Chessie begins.", u:'https://www.lexingtonva.gov/'},
-    {n:'Glen Maury Park & RiverWalk', m:'Buena Vista', d:"A 315-acre park on the Maury River with miles of trails, camping and river access. The level RiverWalk links it to downtown Buena Vista.", u:'https://buenavistava.org/glen-maury-park'},
-    {n:'Rockbridge Outdoors', m:'Regional partnership', d:"A partnership of local groups, including the Friends of the Chessie Trail, working to promote outdoor recreation across the Rockbridge area.", u:'https://cspdc.org/tag/rockbridge-outdoors/'},
-    {n:'VMI Chessie Trail', m:'Trail owner', d:"Virginia Military Institute owns the Chessie Trail. Their page has a detailed trail log and more history.", u:'https://www.vmi.edu/about/our-location/chessie-trail/'},
-    {n:'Run Rockbridge', m:'Local running', d:"A calendar of runs and races around the Rockbridge area.", u:'http://runrockbridge.org/'}
-  ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('trail').innerHTML = STOPS.map(s => `<li class="stop${s.end ? ' end' : ''}">
     <h3>${esc(s.t)}</h3><div class="where">${esc(s.w)}</div><p>${esc(s.d)}</p>
     <div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></li>`).join('');
-  document.getElementById('orgs').innerHTML = ORGS.map(o => `<article class="card org">
-    <h3>${esc(o.n)}</h3><div class="meta">${esc(o.m)}</div><p>${esc(o.d)}</p>
-    <a class="visit" href="${esc(o.u)}">Visit website →</a></article>`).join('');
 }
 </script>
 </body>

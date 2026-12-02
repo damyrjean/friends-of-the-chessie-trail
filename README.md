@@ -4,7 +4,8 @@ Static site for GitHub Pages. No build step: edit the files and commit.
 
 ## Files
 - `index.html` – Home
-- `explore.html` – Trail stops + partner organizations (edit the `STOPS` and `ORGS` lists)
+- `explore.html` – Trail stops (edit the `STOPS` list)
+- `partners.html` – Partner and similar organizations (edit the `ORGS` list)
 - `membership.html` – Join/renew with PayPal checkout
 - `minutes.html` – Meeting minutes, annual reports, newsletters (edit the lists at the bottom)
 - `contact.html` – Contact info + message form

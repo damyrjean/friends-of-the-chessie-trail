@@ -4,6 +4,7 @@
   const NAV = [
     ['index.html', 'Home'],
     ['explore.html', 'Explore the Trail'],
+    ['partners.html', 'Partners'],
     ['minutes.html', 'Newsletters & Minutes'],
     ['contact.html', 'Contact'],
     ['membership.html', 'Join / Renew', 'cta']
