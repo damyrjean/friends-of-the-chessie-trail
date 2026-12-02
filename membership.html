@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership | Friends of the Chessie Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Join the Friends of the Chessie Trail</h1>
+    <p>Membership is open to anyone who supports caring for the trail. Dues and donations go to trail improvements.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <ol class="steps" aria-label="Checkout steps">
+      <li id="s1" class="on">1. Choose level</li>
+      <li id="s2">2. Your info</li>
+      <li id="s3">3. Pay</li>
+    </ol>
+
+    <!-- STEP 1: level + express pay -->
+    <div id="step1">
+      <h2>Choose a membership level</h2>
+      <div class="levels" id="levels" role="radiogroup" aria-label="Membership level"></div>
+      <div class="row" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:18px">
+        <label class="f">Add a donation <em>(optional)</em>
+          <select id="donation">
+            <option value="0">No donation</option><option value="10">$10</option><option value="25">$25</option><option value="50">$50</option><option value="100">$100</option><option value="other">Other amount</option>
+          </select>
+        </label>
+        <label class="f hidden" id="otherWrap">Donation amount ($)
+          <input id="otherAmt" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 20">
+        </label>
+      </div>
+      <div class="express">
+        <div style="flex:1 1 260px">
+          <b>Fast, secure checkout</b>
+          <div class="pay-logos" aria-label="Accepted payment methods"><span>PayPal</span><span>Venmo</span><span>Credit / Debit</span><span>Apple Pay</span></div>
+        </div>
+        <button class="btn sun" id="toInfo" disabled>Continue to checkout</button>
+      </div>
+      <p class="error hidden" id="err1" role="alert"></p>
+    </div>
+
+    <!-- STEP 2: member / billing info -->
+    <form id="step2" class="panel hidden" novalidate>
+      <div class="summary"><span id="sum2"></span><b id="tot2"></b></div>
+      <h2>Who's joining?</h2>
+      <div class="row">
+        <label class="f">First name<input name="firstName" autocomplete="given-name" required></label>
+        <label class="f">Last name<input name="lastName" autocomplete="family-name" required></label>
+      </div>
+      <div class="row">
+        <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="f">Phone <em>(optional)</em><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <h3 style="margin-top:8px">Billing address</h3>
+      <label class="f">Street address<input name="street" autocomplete="street-address" required></label>
+      <div class="row">
+        <label class="f">City<input name="city" autocomplete="address-level2" required></label>
+        <label class="f">State<input name="state" autocomplete="address-level1" value="VA" required></label>
+        <label class="f">ZIP<input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+      </div>
+      <label class="f hidden" id="familyWrap">Other household members <em>(optional)</em>
+        <input name="household" placeholder="Names of others at your address">
+      </label>
+      <div class="row">
+        <label class="f">New or renewing?
+          <select name="memberType"><option>New member</option><option>Renewing member</option></select>
+        </label>
+      </div>
+      <label class="f">Why are you joining? <em>(optional)</em>
+        <textarea name="why" placeholder="I walk the trail every weekend, I want to help with projects, etc."></textarea>
+      </label>
+      <label class="check"><input type="checkbox" name="volunteer"> I'm interested in volunteering on trail projects</label>
+      <label class="check"><input type="checkbox" name="newsletter" checked> Email me the newsletter</label>
+      <p class="error hidden" id="err2" role="alert"></p>
+      <div class="hero-actions">
+        <button type="button" class="btn ghost" id="back1">Back</button>
+        <button type="submit" class="btn">Continue to payment</button>
+      </div>
+    </form>
+
+    <!-- STEP 3: payment -->
+    <div id="step3" class="panel hidden">
+      <div class="summary"><span id="sum3"></span><b id="tot3"></b></div>
+      <h2>Payment</h2>
+      <p class="muted" id="payFor"></p>
+      <div id="paypal-buttons" style="max-width:420px"></div>
+      <div id="demoPay" class="hidden">
+        <p class="notice">Preview mode: PayPal isn't connected yet. Add the PayPal Client ID in <code>config.js</code> to turn on real payments.</p>
+        <button class="btn sun" id="fakePay">Simulate a payment</button>
+      </div>
+      <p class="error hidden" id="err3" role="alert"></p>
+      <p><button type="button" class="btn ghost" id="back2">Back</button></p>
+    </div>
+
+    <!-- STEP 4: thank you -->
+    <div id="step4" class="panel done hidden" role="status">
+      <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="var(--moss)"/><path d="M22 37 l9 9 l19 -20" stroke="var(--forest)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Welcome to the Friends!</h2>
+      <p style="margin-inline:auto" id="thanks"></p>
+      <a class="btn" href="explore.html">Explore the trail</a>
+    </div>
+  </div>
+</section>
+
+<section class="band moss">
+  <div class="wrap grid">
+    <div><h3>Where the money goes</h3><p>Dues and donations pay for trail improvements like new gravel, bridges and signs.</p></div>
+    <div><h3>Family memberships</h3><p>Family and higher levels cover everyone living at the same address.</p></div>
+    <div><h3>Questions?</h3><p>Email <a href="mailto:chessietrail@gmail.com">chessietrail@gmail.com</a> or use the <a href="contact.html">contact page</a>.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="site.js"></script>
+<script src="config.js"></script>
+<script>
+{
+  const C = window.FOCT_CONFIG;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => '$' + Number(n).toFixed(2).replace(/\.00$/, '');
+  let level = null, member = null, paypalLoaded = false;
+
+  // Step 1: build level cards
+  $('levels').innerHTML = C.LEVELS.map(l => `<label class="level">
+    <input type="radio" name="level" value="${esc(l.id)}">
+    <span><b>${esc(l.name)}</b><span class="price">${money(l.price)}</span><small>${esc(l.note)}</small></span></label>`).join('');
+
+  $('levels').addEventListener('change', e => {
+    level = C.LEVELS.find(l => l.id === e.target.value);
+    $('toInfo').disabled = false;
+    $('err1').classList.add('hidden');
+  });
+  $('donation').addEventListener('change', () => {
+    $('otherWrap').classList.toggle('hidden', $('donation').value !== 'other');
+  });
+
+  const donation = () => {
+    const v = $('donation').value;
+    const n = v === 'other' ? parseFloat($('otherAmt').value) : parseFloat(v);
+    return n > 0 ? Math.round(n * 100) / 100 : 0;
+  };
+  const total = () => level.price + donation();
+  const summaryText = () => `${level.name} membership${donation() ? ' + ' + money(donation()) + ' donation' : ''}`;
+
+  const show = n => {
+    [1, 2, 3, 4].forEach(i => $('step' + i).classList.toggle('hidden', i !== n));
+    [1, 2, 3].forEach(i => $('s' + i).classList.toggle('on', i === Math.min(n, 3)));
+    $('s1').closest('ol').classList.toggle('hidden', n === 4);
+    window.scrollTo({ top: $('s1').getBoundingClientRect().top + scrollY - 100 });
+  };
+
+  $('toInfo').addEventListener('click', () => {
+    if (!level) return;
+    if ($('donation').value === 'other' && !donation()) {
+      $('err1').textContent = 'Enter a donation amount, or choose "No donation".';
+      $('err1').classList.remove('hidden');
+      return;
+    }
+    $('sum2').textContent = summaryText();
+    $('tot2').textContent = money(total());
+    $('familyWrap').classList.toggle('hidden', !level.family);
+    show(2);
+  });
+  $('back1').addEventListener('click', () => show(1));
+  $('back2').addEventListener('click', () => show(2));
+
+  // Step 2: member info
+  $('step2').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim());
+    const badEmail = f.email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value);
+    if (missing.length || badEmail) {
+      $('err2').textContent = missing.length ? 'Please fill in all required fields.' : 'Please enter a valid email address.';
+      $('err2').classList.remove('hidden');
+      (missing[0] || f.email).focus();
+      return;
+    }
+    $('err2').classList.add('hidden');
+    member = Object.fromEntries(new FormData(f));
+    member.volunteer = f.volunteer.checked ? 'Yes' : 'No';
+    member.newsletter = f.newsletter.checked ? 'Yes' : 'No';
+    $('sum3').textContent = summaryText();
+    $('tot3').textContent = money(total());
+    $('payFor').textContent = `Paying as ${member.firstName} ${member.lastName} (${member.email})`;
+    show(3);
+    setupPayment();
+  });
+
+  // Save the member to the Google Sheet
+  const saveMember = async (orderId, payer) => {
+    const record = {
+      ...member, level: level.name, dues: level.price, donation: donation(), total: total(),
+      paypalOrderId: orderId, paypalPayer: payer || '', submitted: new Date().toLocaleString()
+    };
+    if (!C.MEMBER_SHEET_URL.startsWith('https://')) return;
+    try {
+      await fetch(C.MEMBER_SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(record) });
+    } catch (err) { console.warn('Could not save to sheet', err); }
+  };
+
+  const finish = () => {
+    $('thanks').textContent = `Thanks, ${member.firstName}! Your ${level.name} membership is confirmed. A receipt is on its way to ${member.email}.`;
+    show(4);
+  };
+
+  // Step 3: PayPal (PayPal, Venmo, cards). Falls back to a demo button if not configured.
+  const demo = () => { $('paypal-buttons').innerHTML = ''; $('demoPay').classList.remove('hidden'); };
+  $('fakePay').addEventListener('click', async () => { await saveMember('DEMO-' + Date.now()); finish(); });
+
+  const renderButtons = () => {
+    $('paypal-buttons').innerHTML = '';
+    window.paypal.Buttons({
+      style: { layout: 'vertical', shape: 'pill', label: 'pay' },
+      createOrder: (data, actions) => actions.order.create({
+        purchase_units: [{
+          description: 'FOCT ' + summaryText(),
+          amount: { currency_code: 'USD', value: total().toFixed(2) }
+        }],
+        payer: {
+          name: { given_name: member.firstName, surname: member.lastName },
+          email_address: member.email,
+          address: { address_line_1: member.street, admin_area_2: member.city, admin_area_1: member.state, postal_code: member.zip, country_code: 'US' }
+        },
+        application_context: { shipping_preference: 'NO_SHIPPING' }
+      }),
+      onApprove: async (data, actions) => {
+        const order = await actions.order.capture();
+        await saveMember(order.id, order.payer && order.payer.email_address);
+        finish();
+      },
+      onError: () => {
+        $('err3').textContent = 'The payment did not go through. Please try again or use a different payment method.';
+        $('err3').classList.remove('hidden');
+      }
+    }).render('#paypal-buttons');
+  };
+
+  function setupPayment() {
+    $('err3').classList.add('hidden');
+    if (!C.PAYPAL_CLIENT_ID || C.PAYPAL_CLIENT_ID.startsWith('YOUR_')) return demo();
+    if (paypalLoaded) return renderButtons();
+    $('paypal-buttons').textContent = 'Loading secure checkout…';
+    const s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(C.PAYPAL_CLIENT_ID) + '&currency=USD&intent=capture&enable-funding=venmo';
+    s.onload = () => { paypalLoaded = true; renderButtons(); };
+    s.onerror = demo;
+    document.head.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>

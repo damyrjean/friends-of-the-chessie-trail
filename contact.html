@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Friends of the Chessie Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p>Questions, ideas, or something on the trail that needs attention? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Get in touch</h2>
+      <ul class="contact-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 6l9 7 9-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>
+          <div><b>Email</b><a href="mailto:chessietrail@gmail.com">chessietrail@gmail.com</a></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg></span>
+          <div><b>Location</b>Chessie Nature Trail, along the Maury River between Lexington and Buena Vista, Virginia<br><a href="https://www.google.com/maps/search/Chessie+Nature+Trail+Lexington+VA">Open in Google Maps</a></div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+          <div><b>Trail hours</b>Dawn to dusk, 365 days a year</div></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>
+          <div><b>Social media</b><a href="https://www.facebook.com/Friends-of-the-Chessie-Trail-863643393693594/">Facebook</a> · <a href="https://www.instagram.com/chessietrail">Instagram @chessietrail</a></div></li>
+      </ul>
+
+      <h3 style="margin-top:32px">Trail access points</h3>
+      <ul class="doclist">
+        <li><a href="https://www.google.com/maps/search/Jordan's+Point+Park+Lexington+VA">Jordan's Point Park, Lexington<small>Lexington end</small></a></li>
+        <li><a href="https://www.google.com/maps/search/Chessie+Trail+Mill+Creek+entrance+Lexington+VA">Mill Creek entrance<small>Near Lexington</small></a></li>
+        <li><a href="https://www.google.com/maps/search/Chessie+Trail+South+River+bridge+parking">South River bridge parking<small>Mid-trail</small></a></li>
+        <li><a href="https://www.google.com/maps/search/Chessie+Trail+Buena+Vista+VA">Buena Vista trailhead<small>Buena Vista end</small></a></li>
+      </ul>
+      <p class="muted" style="margin-top:12px">For trail emergencies, call 911.</p>
+    </div>
+
+    <form class="panel" id="contactForm" novalidate>
+      <h2>Send a message</h2>
+      <div class="row">
+        <label class="f">Name<input name="name" autocomplete="name" required></label>
+        <label class="f">Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="f">Topic
+        <select name="topic">
+          <option>General question</option>
+          <option>Membership</option>
+          <option>Volunteering</option>
+          <option>Report a trail issue (fallen tree, washout, etc.)</option>
+          <option>Donations</option>
+        </select>
+      </label>
+      <label class="f">Message<textarea name="message" required></textarea></label>
+      <p class="error hidden" id="cErr" role="alert"></p>
+      <input type="hidden" name="_subject" value="New message from the Chessie Trail website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn" type="submit">Send message</button>
+      <p class="notice hidden" id="cOk" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="site.js"></script>
+<script src="config.js"></script>
+<script>
+{
+  const f = document.getElementById('contactForm');
+  const err = document.getElementById('cErr'), ok = document.getElementById('cOk');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.classList.add('hidden'); ok.classList.add('hidden');
+    const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim());
+    if (missing.length) { err.textContent = 'Please fill in your name, email and message.'; err.classList.remove('hidden'); missing[0].focus(); return; }
+    const url = window.FOCT_CONFIG.CONTACT_FORM_URL;
+    if (!url.startsWith('https://')) {
+      ok.textContent = 'Preview mode: the form isn\'t connected yet. For now, email chessietrail@gmail.com.';
+      ok.classList.remove('hidden'); return;
+    }
+    try {
+      const r = await fetch(url, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error();
+      f.reset();
+      ok.textContent = 'Thanks! Your message was sent. We\'ll get back to you by email.';
+      ok.classList.remove('hidden');
+    } catch {
+      err.textContent = 'Sorry, the message didn\'t send. Please email chessietrail@gmail.com instead.';
+      err.classList.remove('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>

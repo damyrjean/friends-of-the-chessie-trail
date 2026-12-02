@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletters &amp; Minutes | Friends of the Chessie Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Newsletters, Reports &amp; Minutes</h1>
+    <p>Keep up with what the Friends are working on.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid" style="align-items:start">
+    <div>
+      <h2 id="minutes">Meeting minutes</h2>
+      <ul class="doclist" id="minutesList"></ul>
+    </div>
+    <div>
+      <h2 id="reports">Annual reports</h2>
+      <ul class="doclist" id="reportList"></ul>
+    </div>
+    <div>
+      <h2 id="newsletters">Newsletters</h2>
+      <ul class="doclist" id="newsList"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="site.js"></script>
+<script>
+{
+  // HOW TO ADD A FILE: upload the PDF to the "docs" folder on GitHub,
+  // then add a line to the right list, like: ['March 2027 meeting', 'docs/minutes-2027-03.pdf'],
+  // Newest goes at the top.
+  const MINUTES = [
+    // ['January 2027 board meeting', 'docs/minutes-2027-01.pdf'],
+  ];
+  const REPORTS = [
+    ['2024 Annual Report', 'docs/2024-annual-report.pdf'],
+    ['2023 Annual Report', 'docs/2023-annual-report.pdf'],
+    ['2022 Annual Report', 'docs/2022-annual-report.pdf'],
+    ['2021 Annual Report', 'docs/2021-annual-report.pdf']
+  ];
+  const NEWS = [
+    ['Spring 2023', 'docs/newsletter-2023-spring.pdf'],
+    ['Fall 2022', 'docs/newsletter-2022-fall.pdf'],
+    ['Summer 2022', 'docs/newsletter-2022-summer.pdf'],
+    ['Summer 2021', 'docs/newsletter-2021-summer.pdf'],
+    ['Summer 2019', 'docs/newsletter-2019-summer.pdf'],
+    ['Spring 2019', 'docs/newsletter-2019-spring.pdf'],
+    ['Fall 2018', 'docs/newsletter-2018-fall.pdf'],
+    ['Spring/Summer 2018', 'docs/newsletter-2018-spring-summer.pdf'],
+    ['Winter/Spring 2018', 'docs/newsletter-2018-winter-spring.pdf'],
+    ['Spring 2017', 'docs/newsletter-2017-spring.pdf'],
+    ['Spring 2016', 'docs/newsletter-2016-spring.pdf']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fill = (id, list, empty) => {
+    document.getElementById(id).innerHTML = list.length
+      ? list.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}<small>PDF</small></a></li>`).join('')
+      : `<li class="empty">${empty}</li>`;
+  };
+  fill('minutesList', MINUTES, 'Meeting minutes will be posted here soon.');
+  fill('reportList', REPORTS, 'No reports yet.');
+  fill('newsList', NEWS, 'No newsletters yet.');
+}
+</script>
+</body>
+</html>

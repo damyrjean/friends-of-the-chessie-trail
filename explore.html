@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Trail | Friends of the Chessie Trail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>Explore the Trail</h1>
+    <p>What you'll see along the Chessie, and other local groups that care for the outdoors.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 id="features">Stops along the trail</h2>
+      <p class="muted">From Lexington to Buena Vista. Look for the old concrete "BF" posts. They gave train crews the distance to Balcony Falls.</p>
+      <ol class="trail" id="trail"></ol>
+    </div>
+    <div class="card" style="position:sticky;top:96px">
+      <h3>Good to know</h3>
+      <ul>
+        <li>Open dawn to dusk, every day of the year</li>
+        <li>Level, shady, smooth gravel</li>
+        <li>Parts of the trail cross private pasture. Close gates behind you.</li>
+        <li>Please don't pick or dig up wildflowers</li>
+        <li>The trail is owned by Virginia Military Institute</li>
+      </ul>
+      <div class="hero-actions"><a class="btn" href="docs/map-and-guide.pdf">Trail map &amp; guide (PDF)</a><a class="btn ghost" href="https://www.google.com/maps/search/Chessie+Nature+Trail+Lexington+VA">Google Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band moss">
+  <div class="wrap">
+    <h2 id="partners">Partners &amp; similar organizations</h2>
+    <p class="lead">Love the Chessie? These local groups and places share the same spirit.</p>
+    <div class="grid" id="orgs"></div>
+  </div>
+</section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="site.js"></script>
+<script>
+{
+  // Trail stops. Edit text here. Order runs from Lexington to Buena Vista.
+  const STOPS = [
+    {t:"Jordan's Point Park", w:'Lexington end · trail access', d:"Where Woods Creek meets the Maury River. In the 1800s this was an industrial hub with a sawmill, foundry and canal basin. Old railroad pilings are still visible.", tags:['History','Parking']},
+    {t:'Route 11 bridge to Mill Creek', w:'Lexington section', d:"Look for limestone outcrops and leftover track where trains once turned around. The first BF milepost sits along this stretch.", tags:['Geology','Rail history']},
+    {t:'Mill Creek', w:'Trail access', d:"Two wooden footbridges cross the creek near stone walls from an old millrace. Nearby, an old quarry still shows drill holes from railroad and canal blasting. Spring wildflowers are thick here.", tags:['Wildflowers','Bridges']},
+    {t:"Reid's Lock and Dam", w:'Overlook', d:"A short path leads to a view of the lock. In 1863 it was part of the route that carried Stonewall Jackson's body home. A broad limestone ledge makes a good picnic spot.", tags:['Canal lock','Picnic spot']},
+    {t:'Warm Run and the meadow', w:'Mid-trail', d:"A footbridge crosses Warm Run into an open meadow that sits on an Appalachian thrust fault. The trail then passes under the I-81 bridge.", tags:['Wildlife','Geology']},
+    {t:'South River Lock', w:'Mid-trail', d:"Stone foundations likely from a lock keeper's house, with the remains of the lock and dam out in the river.", tags:['Canal lock']},
+    {t:'South River bridge', w:'Trail access · small parking lot', d:"This bridge opened in December 2021, replacing the trestle Hurricane Isabel washed out in 2003. Watch for small caves in the limestone above the trail.", tags:['Parking','Caves']},
+    {t:"Ben Salem to Zimmerman's Lock", w:'Buena Vista section', d:"Folded rock, a wide floodplain and the best-preserved lock on the trail. Zimmerman's Dam once powered Buena Vista.", tags:['Canal lock','Geology']},
+    {t:'Buena Vista end', w:'Trail access', d:"Caves exposed in the rock wall show how the Maury River has cut down over time.", tags:['Caves'], end:true}
+  ];
+
+  // Partner organizations. Add, remove or edit entries here.
+  const ORGS = [
+    {n:'Rockbridge Conservation', m:'Lexington · since 1976', d:"Formerly the Rockbridge Area Conservation Council. They helped turn the old C&O rail bed into the Chessie Trail and publish the Field Guide to the Chessie Nature Trail.", u:'https://rockbridgeconservation.org/'},
+    {n:'Boxerwood Nature Center & Woodland Garden', m:'963 Ross Rd, Lexington', d:"A 15-acre woodland garden and nonprofit nature center offering environmental education for all ages, plus a nature play trail for kids.", u:'https://boxerwood.org/'},
+    {n:'Friends of Brushy Hills', m:'1010 Union Run Rd, Lexington', d:"Volunteers caring for Brushy Hills Preserve, a 560-acre city-owned watershed with about 14 miles of hiking and mountain biking trails.", u:'https://www.friendsofbrushyhills.org/'},
+    {n:'Rockbridge Bird Club', m:'Rockbridge County', d:"Local birders who lead free, public bird walks and field trips, including monthly walks at Boxerwood. Bring binoculars.", u:'https://www.rockbridgebirdclub.org/'},
+    {n:'Woods Creek Trail', m:'City of Lexington', d:"A gravel multi-use trail from Jordan's Point to Woods Creek Park, passing through the W&L and VMI campuses. It starts right where the Chessie begins.", u:'https://www.lexingtonva.gov/'},
+    {n:'Glen Maury Park & RiverWalk', m:'Buena Vista', d:"A 315-acre park on the Maury River with miles of trails, camping and river access. The level RiverWalk links it to downtown Buena Vista.", u:'https://buenavistava.org/glen-maury-park'},
+    {n:'Rockbridge Outdoors', m:'Regional partnership', d:"A partnership of local groups, including the Friends of the Chessie Trail, working to promote outdoor recreation across the Rockbridge area.", u:'https://cspdc.org/tag/rockbridge-outdoors/'},
+    {n:'VMI Chessie Trail', m:'Trail owner', d:"Virginia Military Institute owns the Chessie Trail. Their page has a detailed trail log and more history.", u:'https://www.vmi.edu/about/our-location/chessie-trail/'},
+    {n:'Run Rockbridge', m:'Local running', d:"A calendar of runs and races around the Rockbridge area.", u:'http://runrockbridge.org/'}
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('trail').innerHTML = STOPS.map(s => `<li class="stop${s.end ? ' end' : ''}">
+    <h3>${esc(s.t)}</h3><div class="where">${esc(s.w)}</div><p>${esc(s.d)}</p>
+    <div class="tags">${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></li>`).join('');
+  document.getElementById('orgs').innerHTML = ORGS.map(o => `<article class="card org">
+    <h3>${esc(o.n)}</h3><div class="meta">${esc(o.m)}</div><p>${esc(o.d)}</p>
+    <a class="visit" href="${esc(o.u)}">Visit website →</a></article>`).join('');
+}
+</script>
+</body>
+</html>
